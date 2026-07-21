@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe Augusto Rosa | Informática em Santa Bárbara, MG</title>
+  <meta name="description" content="Assistência e soluções em informática em Santa Bárbara, MG. Atendimento rápido, suporte técnico, formatação, manutenção e consultoria com Felipe Augusto Rosa." />
+  <meta name="keywords" content="informática, suporte técnico, manutenção de computadores, Santa Bárbara MG, Felipe Augusto Rosa, assistência técnica, formatação" />
+  <meta name="author" content="Felipe Augusto Rosa" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="Felipe Augusto Rosa | Informática em Santa Bárbara, MG" />
+  <meta property="og:description" content="Soluções em informática com atendimento profissional em Santa Bárbara, MG. Fale agora pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg-soft:#0f172a;
+      --card:#111c33;
+      --card-2:#16213a;
+      --text:#e5eefc;
+      --muted:#9fb0d0;
+      --primary:#2563eb;
+      --primary-2:#60a5fa;
+      --accent:#14b8a6;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 20px 50px rgba(0,0,0,.28);
+      --radius:20px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(37,99,235,.20), transparent 45%),
+        radial-gradient(1000px 500px at 100% 10%, rgba(20,184,166,.14), transparent 40%),
+        linear-gradient(180deg, #07101f 0%, #0b1220 100%);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(100% - 32px, var(--max)); margin-inline:auto}
+    .section{padding:72px 0}
+    .grid{display:grid;gap:24px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 22px; border-radius:999px; font-weight:700;
+      border:1px solid transparent; transition:.25s ease; cursor:pointer;
+      box-shadow:0 10px 25px rgba(37,99,235,.18);
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:white}
+    .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.05)}
+    .btn-ghost{border-color:var(--border); background:rgba(255,255,255,.03); color:var(--text)}
+    .btn-ghost:hover{background:rgba(255,255,255,.06); transform:translateY(-2px)}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 14px; border-radius:999px;
+      background:rgba(37,99,235,.12); color:#bfdbfe; border:1px solid rgba(96,165,250,.18);
+      font-size:.92rem; font-weight:600;
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(18px);
+      background:rgba(7,16,31,.7);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800}
+    .brand-mark{
+      width:42px; height:42px; border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid; place-items:center; box-shadow:var(--shadow)
+    }
+    .brand small{display:block; color:var(--muted); font-weight:500}
+    .menu{display:none; gap:22px; color:var(--muted); font-weight:600}
+    .menu a:hover{color:#fff}
+
+    .hero{padding:56px 0 28px}
+    .hero-wrap{
+      grid-template-columns:1.1fr .9fr;
+      align-items:center;
+    }
+    .hero h1{
+      margin:16px 0 16px;
+      font-size:clamp(2.3rem, 5vw, 4.8rem);
+      line-height:1.05;
+      letter-spacing:-.04em;
+    }
+    .hero p{font-size:1.08rem; color:var(--muted); max-width:60ch}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px}
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-height:520px;
+    }
+    .hero-card img{width:100%; height:100%; object-fit:cover; opacity:.92}
+    .hero-overlay{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(5,10,20,.08) 0%, rgba(5,10,20,.68) 100%);
+    }
+    .hero-stats{
+      position:absolute; left:18px; right:18px; bottom:18px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+    }
+    .stat{
+      background:rgba(10,18,35,.7);
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:18px; padding:14px;
+      backdrop-filter: blur(12px);
+    }
+    .stat strong{display:block; font-size:1.15rem}
+    .stat span{color:var(--muted); font-size:.9rem}
+
+    .section-title{
+      display:flex; flex-direction:column; gap:10px; margin-bottom:28px;
+    }
+    .section-title h2{margin:0; font-size:clamp(1.8rem,3vw,3rem); letter-spacing:-.03em}
+    .section-title p{margin:0; color:var(--muted); max-width:65ch}
+
+    .about, .services, .testimonials, .contact{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border-top:1px solid rgba(255,255,255,.05);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .about-grid{grid-template-columns:.95fr 1.05fr; align-items:center}
+    .about-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .about-card ul{padding:0; margin:18px 0 0; list-style:none; display:grid; gap:14px}
+    .about-card li{display:flex; gap:12px; color:var(--muted)}
+    .icon-bullet{
+      width:34px; height:34px; border-radius:12px; flex:0 0 34px;
+      background:rgba(20,184,166,.12); color:#99f6e4; display:grid; place-items:center;
+      border:1px solid rgba(153,246,228,.14)
+    }
+    .about-image{
+      border-radius:28px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--border); min-height:420px
+    }
+    .about-image img{width:100%; height:100%; object-fit:cover}
+
+    .services-grid{grid-template-columns:repeat(4,1fr)}
+    .service{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:24px; padding:22px;
+      transition:.25s ease; box-shadow:var(--shadow);
+    }
+    .service:hover{transform:translateY(-4px); border-color:rgba(96,165,250,.25)}
+    .service i{color:#93c5fd}
+    .service h3{margin:14px 0 10px}
+    .service p{margin:0; color:var(--muted)}
+
+    .testimonials-grid{grid-template-columns:repeat(3,1fr)}
+    .testimonial{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:24px; padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .stars{color:#fbbf24; margin-bottom:14px}
+    .testimonial p{margin:0 0 18px; color:#dbe7ff}
+    .person{display:flex; align-items:center; gap:12px}
+    .avatar{
+      width:46px; height:46px; border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid; place-items:center; font-weight:800
+    }
+    .person small{display:block; color:var(--muted)}
+
+    .contact-grid{grid-template-columns:.95fr 1.05fr; align-items:start}
+    .contact-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:24px; padding:24px; box-shadow:var(--shadow)
+    }
+    .contact-list{display:grid; gap:16px; margin-top:18px}
+    .contact-item{display:flex; gap:14px; align-items:flex-start; color:var(--muted)}
+    .contact-item strong{display:block; color:var(--text)}
+    .map{
+      border-radius:24px; overflow:hidden; min-height:420px; border:1px solid var(--border); box-shadow:var(--shadow)
+    }
+    .map iframe{width:100%; height:100%; border:0; filter:grayscale(.1) contrast(1.05)}
+
+    footer{
+      padding:30px 0 90px;
+      color:var(--muted);
+    }
+    .footer-inner{
+      display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;
+      border-top:1px solid rgba(255,255,255,.08); padding-top:22px
+    }
+
+    .whatsapp-float{
+      position:fixed; right:18px; bottom:18px; z-index:60;
+      width:60px; height:60px; border-radius:50%;
+      display:grid; place-items:center;
+      background:#22c55e; color:white;
+      box-shadow:0 16px 34px rgba(34,197,94,.35);
+      transition:.25s ease;
+    }
+    .whatsapp-float:hover{transform:translateY(-3px) scale(1.03)}
+
+    .fade-up{opacity:0; transform:translateY(22px); transition:all .8s ease}
+    .fade-up.visible{opacity:1; transform:translateY(0)}
+
+    @media (max-width: 980px){
+      .hero-wrap, .about-grid, .contact-grid{grid-template-columns:1fr}
+      .services-grid, .testimonials-grid{grid-template-columns:1fr 1fr}
+      .hero-card{min-height:420px}
+      .menu{display:none}
+    }
+    @media (max-width: 640px){
+      .section{padding:56px 0}
+      .hero{padding-top:34px}
+      .hero h1{font-size:2.35rem}
+      .hero-actions{flex-direction:column}
+      .btn{width:100%}
+      .services-grid, .testimonials-grid{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:1fr; position:static; padding:16px}
+      .hero-card{min-height:auto}
+      .about-image, .map{min-height:300px}
+      .footer-inner{justify-content:center; text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Felipe Augusto Rosa">
+        <span class="brand-mark"><i data-lucide="cpu"></i></span>
+        <span>
+          Felipe Augusto Rosa
+          <small>Informática • Santa Bárbara, MG</small>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container grid hero-wrap">
+        <div class="fade-up">
+          <span class="badge"><i data-lucide="shield-check"></i> Atendimento confiável e ágil em informática</span>
+          <h1>Soluções em informática para deixar seu dia a dia mais produtivo</h1>
+          <p>
+            Na Felipe Augusto Rosa, você encontra suporte técnico, manutenção e orientação especializada em informática
+            com atendimento profissional em Santa Bárbara, MG.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5531987333804" target="_blank" rel="noopener">
+              <i data-lucide="message-circle"></i> Falar no WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#servicos">
+              <i data-lucide="arrow-down"></i> Ver serviços
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card fade-up">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80" alt="Imagem de computador e tecnologia" />
+          <div class="hero-overlay"></div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Suporte ágil</strong>
+              <span>Atendimento com foco em solução</span>
+            </div>
+            <div class="stat">
+              <strong>Serviço técnico</strong>
+              <span>Diagnóstico e manutenção</span>
+            </div>
+            <div class="stat">
+              <strong>WhatsApp direto</strong>
+              <span>Resposta rápida para orçamento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="container grid about-grid">
+        <div class="about-image fade-up">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Ambiente de tecnologia e programação" />
+        </div>
+        <div class="about-card fade-up">
+          <div class="section-title">
+            <span class="badge"><i data-lucide="users"></i> Sobre o negócio</span>
+            <h2>Especialista em informática para atender sua necessidade com clareza e confiança</h2>
+            <p>
+              Atuando em Santa Bárbara, MG, oferecemos suporte técnico, manutenção e orientação para equipamentos,
+              ajudando clientes residenciais e pequenos negócios a manterem seus sistemas funcionando melhor.
+            </p>
+          </div>
+          <ul>
+            <li><span class="icon-bullet"><i data-lucide="check"></i></span> Atendimento personalizado e objetivo, com foco na solução do problema.</li>
+            <li><span class="icon-bullet"><i data-lucide="check"></i></span> Comunicação simples para facilitar o entendimento do serviço necessário.</li>
+            <li><span class="icon-bullet"><i data-lucide="check"></i></span> Suporte orientado a desempenho, segurança e praticidade.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="container">
+        <div class="section-title fade-up">
+          <span class="badge"><i data-lucide="sparkles"></i> Serviços</span>
+          <h2>Principais soluções em informática</h2>
+          <p>Serviços pensados para resolver problemas do dia a dia e melhorar a performance dos seus dispositivos.</p>
+        </div>
+
+        <div class="grid services-grid">
+          <article class="service fade-up">
+            <i data-lucide="monitor-smartphone" size="34"></i>
+            <h3>Suporte técnico</h3>
+            <p>Diagnóstico e correção de falhas em computadores, notebooks e periféricos com foco em rapidez.</p>
+          </article>
+
+          <article class="service fade-up">
+            <i data-lucide="settings-2" size="34"></i>
+            <h3>Manutenção preventiva</h3>
+            <p>Limpeza, ajustes e revisão para aumentar a vida útil e o desempenho dos equipamentos.</p>
+          </article>
+
+          <article class="service fade-up">
+            <i data-lucide="hard-drive-download" size="34"></i>
+            <h3>Formatação e instalação</h3>
+            <p>Instalação de sistema, aplicativos essenciais e organização inicial para uso mais eficiente.</p>
+          </article>
+
+          <article class="service fade-up">
+            <i data-lucide="shield" size="34"></i>
+            <h3>Segurança e backup</h3>
+            <p>Orientação para proteção de dados, cópias de segurança e boas práticas de segurança digital.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="depoimentos">
+      <div class="container">
+        <div class="section-title fade-up">
+          <span class="badge"><i data-lucide="message-square-text"></i> Depoimentos</span>
+          <h2>O que os clientes dizem</h2>
+          <p>Experiências reais de quem buscou atendimento técnico confiável e solução rápida.</p>
+        </div>
+
+        <div class="grid testimonials-grid">
+          <article class="testimonial fade-up">
+            <div class="stars">★★★★★</div>
+            <p>“Atendimento excelente! Meu notebook estava muito lento e voltou a funcionar bem melhor. Profissional atencioso e rápido.”</p>
+            <div class="person">
+              <div class="avatar">M</div>
+              <div><strong>Mariana S.</strong><small>Santa Bárbara, MG</small></div>
+            </div>
+          </article>
+
+          <article class="testimonial fade-up">
+            <div class="stars">★★★★★</div>
+            <p>“Conseguiu resolver um problema que eu já estava adiando há semanas. Explicou tudo com clareza e passou muita confiança.”</p>
+            <div class="person">
+              <div class="avatar">R</div>
+              <div><strong>Rafael T.</strong><small>Cliente residencial</small></div>
+            </div>
+          </article>
+
+          <article class="testimonial fade-up">
+            <div class="stars">★★★★★</div>
+            <p>“Ótimo custo-benefício e suporte muito bom. Recomendo para quem precisa de ajuda com informática sem complicação.”</p>
+            <div class="person">
+              <div class="avatar">J</div>
+              <div><strong>Juliana P.</strong><small>Pequeno negócio</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div class="container grid contact-grid">
+        <div class="contact-card fade-up">
+          <div class="section-title">
+            <span class="badge"><i data-lucide="phone-call"></i> Contato</span>
+            <h2>Fale agora e solicite seu atendimento</h2>
+            <p>Estamos prontos para atender você em Santa Bárbara, MG. Entre em contato para tirar dúvidas ou solicitar orçamento.</p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="icon-bullet"><i data-lucide="phone"></i></span>
+              <div>
+                <strong>Telefone</strong>
+                <span>31 98733-3804</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="icon-bullet"><i data-lucide="map-pin"></i></span>
+              <div>
+                <strong>Endereço</strong>
+                <span>Avenida Rodrigo de Castro, 294 A, Santa Bárbara - MG</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="icon-bullet"><i data-lucide="clock-3"></i></span>
+              <div>
+                <strong>Atendimento</strong>
+                <span>Horários flexíveis mediante agendamento</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:24px">
+            <a class="btn btn-primary" href="https://wa.me/5531987333804" target="_blank" rel="noopener">
+              <i data-lucide="message-circle"></i> WhatsApp agora
+            </a>
+            <a class="btn btn-ghost" href="tel:+5531987333804">
+              <i data-lucide="phone"></i> Ligar
+            </a>
+          </div>
+        </div>
+
+        <div class="map fade-up">
+          <iframe
+            title="Mapa de Santa Bárbara, MG"
+            src="https://www.google.com/maps?q=Avenida%20Rodrigo%20de%20Castro,%20294%20A,%20Santa%20B%C3%A1rbara,%20MG&output=embed"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff">Felipe Augusto Rosa</strong><br>
+        <span>Informática em Santa Bárbara, MG</span>
+      </div>
+      <div>© <span id="year"></span> Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5531987333804" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
